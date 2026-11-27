@@ -34,11 +34,11 @@ class Student:
     self.score=score
   def get_result(self):
     if self.score>=90:
-      return f"{self.name}- Ela"
+      return f"{self.name}- Excellent"
     elif self.score >=50:
-      return f"{self.name} - Kecdi"
+      return f"{self.name} - Passed"
     else:
-      return f"{self.name}- Kesildi"
+      return f"{self.name}- Failed"
 p1=Student("Nigar", 95)
 print(p1.get_result())
 
@@ -52,7 +52,7 @@ class BankAccount:
     return balance
   def withdraw(amount):
     if amount>balance:
-      return f" Balans kifayət deyil "
+      return f" Insufficient balance "
     else:
       balance-=amount
       return balance
@@ -69,9 +69,9 @@ class Book:
     self.pages=pages
   def is_long_book(self):
     if self.pages>300:
-      return "boyuk kitabdir"
+      return "Long book"
     else:
-      return "qisa kitabdir"
+      return "Short book"
 p1=Book("fyg","yugj",238)
 print   (p1.is_long_book()) 
 
@@ -85,7 +85,7 @@ class Employee:
     def calculate_total_salary(self):
         return f"{self.salary + self.bonus} "
     def show_info(self):
-        return f"{self.name} {self.position} vezifesinde calisir. Umumi maas {self.calculate_total_salary()} AZN"
+        return f"{self.name} works as a {self.position} . Total salary {self.calculate_total_salary()} AZN"
 p1=Employee("Murad","developer",1500,300)
 print(p1.show_info())
 
@@ -95,13 +95,13 @@ class Temperature:
     self.degree=degree
   def get_status(self): 
     if self.degree<0:
-      return "Soyuq"
+      return "Cold"
     elif self.degree>=0 and self.degree<=25:
       return "Normal"
     elif self.degree>25 and self.degree<=35:
-      return "Isti"
+      return "Hot"
     else:
-      return "Cox isti"
+      return "Very hot"
 
 p1=Temperature(40)
 print(p1.get_status())
@@ -148,11 +148,11 @@ class StockItem:
     self.count=count
   def check_stock(self):
     if self.count==0:
-      return f"{self.name} stokda yoxdur"
+      return f"{self.name} is out of stock"
     elif self.count>=1 and self.count<=5:
-      return f"{self.name} az qalib"
+      return f"{self.name} is low in stock "
     else:
-      return f"{self.name} stokda var"
+      return f"{self.name} is in stock"
 p1=StockItem("Camera",4)
 print(p1.check_stock())
 
@@ -163,12 +163,12 @@ class Movie:
     self.duration=duration
     self.rating=rating
   def show_movie(self):
-    return f"{self.title}-{self.duration} deqiqe-Reyting:{self.rating}" 
+    return f"{self.title}-{self.duration} minute-Rating:{self.rating}" 
   def is_high_rated(self):
     if self.rating>=8:
-      return f"Yuksek reytingli film"
+      return f"Highly rated movie"
     else:
-      return f"Adi reytingli film"
+      return f"Average-rated movie"
 p1=Movie("Inception",148,8.8) 
 print(p1.show_movie())
 print(p1.is_high_rated())
@@ -221,7 +221,7 @@ class PriceList:
     if name in self.products:
       return self.products[name]
     else:
-      return  "mehsul tapilmadi"
+      return  "Product not found"
 p1=PriceList()
 p1.add_product("Camera", 180)
 p1.update_price("Camera", 135)
@@ -235,11 +235,11 @@ class Client:
     self.services=services
   def get_status(self):
     if self.balance<0 and "GPS" in self.services:
-      return f"{self.name} üzrə GPS xidməti aktivdir, amma borc var"
+      return f"{self.name}: GPS service is active, but there is an outsanding debt"
     elif self.balance==0:
-      return f"{self.name} üzrə borc yoxdur"
+      return f"{self.name}: No outstanding debt"
     else:
-      return f"{self.name} üzrə artıq ödəniş var"
+      return f"{self.name}: There is an overpayment"
 
 p1=Client("Bravo", -23 ,["GPS","Camera"])
 print(p1.get_status())
